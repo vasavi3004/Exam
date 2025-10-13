@@ -6,6 +6,10 @@ app.use(express.json());
 let books = [];
 let nextId = 1;
 
+app.get('/', (req, res) => {
+  res.send(' Book API is running! Try /books to see the list.');
+});
+
 app.get('/books', (req, res) => {
   res.json(books);
 });
@@ -25,6 +29,7 @@ app.post('/books', (req, res) => {
   res.status(201).json(newBook);
 });
 
-app.listen(3000, () => {
-  console.log('Server is running on http://localhost:3000');
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(Server running on port ${PORT});
 });
